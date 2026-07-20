@@ -2,13 +2,16 @@
 <html lang="fr" id="htmlRoot">
 <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Tableau de Bord Financier Pro</title>
+    
     <!-- Feuilles de style -->
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="style-dark.css" id="darkTheme" disabled />
-    <!-- Chart.js -->
+    
+    <!-- Bibliothèques -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 </head>
 <body>
 
@@ -16,10 +19,10 @@
     <div class="header-top">
         <h1>📊 Tableau de Bord Financier Pro</h1>
         <div class="header-actions">
-            <!-- Bouton thème sombre -->
             <button id="themeToggle" class="btn-icon" title="Changer de thème">🌙</button>
-            <!-- Bouton exporter CSV -->
             <button id="exportCsv" class="btn-icon" title="Exporter en CSV">📥</button>
+            <button id="exportPdf" class="btn-icon" title="Exporter en PDF">📄</button>
+            <button id="importCsv" class="btn-icon" title="Importer un CSV">📤</button>
         </div>
     </div>
     <p>Suivez vos métriques, visualisez vos données et gérez vos transactions</p>
@@ -47,6 +50,10 @@
                     <option value="autre">Autre</option>
                 </select>
             </div>
+            <div class="form-group">
+                <label for="dateTransaction">Date</label>
+                <input type="date" id="dateTransaction" />
+            </div>
             <button type="submit">Ajouter ➕</button>
         </form>
     </section>
@@ -61,10 +68,21 @@
         </div>
     </section>
 
+    <!-- ===== SECTION TOTAUX PAR CATÉGORIE ===== -->
+    <section class="category-totals">
+        <h3>📊 Totaux par catégorie</h3>
+        <div class="category-grid">
+            <div class="cat-total vente" id="catVentes">Ventes: 0 €</div>
+            <div class="cat-total achat" id="catAchats">Achats: 0 €</div>
+            <div class="cat-total frais" id="catFrais">Frais: 0 €</div>
+            <div class="cat-total autre" id="catAutre">Autre: 0 €</div>
+        </div>
+    </section>
+
     <!-- ===== SECTION FILTRES ===== -->
     <section class="filters-section">
         <div class="filter-group">
-            <label for="filterCategorie">Filtrer par catégorie :</label>
+            <label for="filterCategorie">Catégorie :</label>
             <select id="filterCategorie">
                 <option value="toutes">Toutes</option>
                 <option value="vente">Ventes</option>
@@ -75,15 +93,25 @@
         </div>
         <div class="filter-group">
             <label for="searchInput">Rechercher :</label>
-            <input type="text" id="searchInput" placeholder="Rechercher une transaction..." />
+            <input type="text" id="searchInput" placeholder="Rechercher..." />
         </div>
-        <button id="clearFilters" class="btn-secondary">Réinitialiser les filtres</button>
+        <div class="filter-group">
+            <label for="filterDate">Date (après) :</label>
+            <input type="date" id="filterDate" />
+        </div>
+        <button id="clearFilters" class="btn-secondary">Réinitialiser</button>
     </section>
 
-    <!-- ===== SECTION GRAPHIQUE ===== -->
-    <section class="chart-section">
-        <h2>📈 Répartition par catégorie</h2>
-        <canvas id="myChart" width="400" height="200"></canvas>
+    <!-- ===== SECTION GRAPHIQUES ===== -->
+    <section class="charts-section">
+        <div class="chart-card">
+            <h2>📈 Répartition par catégorie</h2>
+            <canvas id="chartDoughnut" width="400" height="200"></canvas>
+        </div>
+        <div class="chart-card">
+            <h2>📊 Évolution par mois</h2>
+            <canvas id="chartBar" width="400" height="200"></canvas>
+        </div>
     </section>
 
     <!-- ===== SECTION LISTE ===== -->
@@ -94,9 +122,11 @@
         </div>
         <ul id="transactionList"></ul>
     </section>
+
+    <!-- ===== SECTION NOTIFICATIONS ===== -->
+    <div id="toast-container"></div>
 </main>
 
-<!-- ===== SCRIPT ===== -->
 <script src="script.js"></script>
 </body>
 </html>
