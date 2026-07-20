@@ -1,80 +1,102 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" id="htmlRoot">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Calculateur & Tableau de Bord</title>
-    <link rel="stylesheet" href="style.css">
-    <!-- Chart.js pour les graphiques -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Tableau de Bord Financier Pro</title>
+    <!-- Feuilles de style -->
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="style-dark.css" id="darkTheme" disabled />
+    <!-- Chart.js -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
-    <header>
-        <h1>📊 Tableau de Bord Financier</h1>
-        <p>Suivez vos métriques et visualisez vos données</p>
-    </header>
 
-    <main>
-        <!-- SECTION SAISIE -->
-        <section class="input-section">
-            <h2>Ajouter une transaction</h2>
-            <form id="transactionForm">
-                <div class="form-group">
-                    <label for="description">Description</label>
-                    <input type="text" id="description" placeholder="Ex: Vente de produit" required>
-                </div>
-                <div class="form-group">
-                    <label for="montant">Montant (€)</label>
-                    <input type="number" id="montant" placeholder="Ex: 150" required>
-                </div>
-                <div class="form-group">
-                    <label for="categorie">Catégorie</label>
-                    <select id="categorie">
-                        <option value="vente">Vente</option>
-                        <option value="achat">Achat</option>
-                        <option value="frais">Frais</option>
-                        <option value="autre">Autre</option>
-                    </select>
-                </div>
-                <button type="submit">Ajouter ➕</button>
-            </form>
-        </section>
+<header>
+    <div class="header-top">
+        <h1>📊 Tableau de Bord Financier Pro</h1>
+        <div class="header-actions">
+            <!-- Bouton thème sombre -->
+            <button id="themeToggle" class="btn-icon" title="Changer de thème">🌙</button>
+            <!-- Bouton exporter CSV -->
+            <button id="exportCsv" class="btn-icon" title="Exporter en CSV">📥</button>
+        </div>
+    </div>
+    <p>Suivez vos métriques, visualisez vos données et gérez vos transactions</p>
+</header>
 
-        <!-- SECTION STATISTIQUES -->
-        <section class="stats-section">
-            <div class="stats-grid">
-                <div class="stat-card">
-                    <h3>Total</h3>
-                    <p id="total">0 €</p>
-                </div>
-                <div class="stat-card">
-                    <h3>Ventes</h3>
-                    <p id="totalVentes">0 €</p>
-                </div>
-                <div class="stat-card">
-                    <h3>Dépenses</h3>
-                    <p id="totalDepenses">0 €</p>
-                </div>
-                <div class="stat-card">
-                    <h3>Transactions</h3>
-                    <p id="nbTransactions">0</p>
-                </div>
+<main>
+    <!-- ===== SECTION SAISIE ===== -->
+    <section class="input-section">
+        <h2>➕ Ajouter une transaction</h2>
+        <form id="transactionForm">
+            <div class="form-group">
+                <label for="description">Description</label>
+                <input type="text" id="description" placeholder="Ex: Vente de produit" required />
             </div>
-        </section>
+            <div class="form-group">
+                <label for="montant">Montant (€)</label>
+                <input type="number" id="montant" placeholder="Ex: 150" required />
+            </div>
+            <div class="form-group">
+                <label for="categorie">Catégorie</label>
+                <select id="categorie">
+                    <option value="vente">Vente</option>
+                    <option value="achat">Achat</option>
+                    <option value="frais">Frais</option>
+                    <option value="autre">Autre</option>
+                </select>
+            </div>
+            <button type="submit">Ajouter ➕</button>
+        </form>
+    </section>
 
-        <!-- SECTION GRAPHIQUE -->
-        <section class="chart-section">
-            <h2>📈 Répartition par catégorie</h2>
-            <canvas id="myChart" width="400" height="200"></canvas>
-        </section>
+    <!-- ===== SECTION STATISTIQUES ===== -->
+    <section class="stats-section">
+        <div class="stats-grid">
+            <div class="stat-card"><h3>Total</h3><p id="total">0 €</p></div>
+            <div class="stat-card"><h3>Ventes</h3><p id="totalVentes">0 €</p></div>
+            <div class="stat-card"><h3>Dépenses</h3><p id="totalDepenses">0 €</p></div>
+            <div class="stat-card"><h3>Transactions</h3><p id="nbTransactions">0</p></div>
+        </div>
+    </section>
 
-        <!-- SECTION LISTE -->
-        <section class="list-section">
+    <!-- ===== SECTION FILTRES ===== -->
+    <section class="filters-section">
+        <div class="filter-group">
+            <label for="filterCategorie">Filtrer par catégorie :</label>
+            <select id="filterCategorie">
+                <option value="toutes">Toutes</option>
+                <option value="vente">Ventes</option>
+                <option value="achat">Achats</option>
+                <option value="frais">Frais</option>
+                <option value="autre">Autre</option>
+            </select>
+        </div>
+        <div class="filter-group">
+            <label for="searchInput">Rechercher :</label>
+            <input type="text" id="searchInput" placeholder="Rechercher une transaction..." />
+        </div>
+        <button id="clearFilters" class="btn-secondary">Réinitialiser les filtres</button>
+    </section>
+
+    <!-- ===== SECTION GRAPHIQUE ===== -->
+    <section class="chart-section">
+        <h2>📈 Répartition par catégorie</h2>
+        <canvas id="myChart" width="400" height="200"></canvas>
+    </section>
+
+    <!-- ===== SECTION LISTE ===== -->
+    <section class="list-section">
+        <div class="list-header">
             <h2>📋 Historique des transactions</h2>
-            <ul id="transactionList"></ul>
-        </section>
-    </main>
+            <span id="listCount">0 transaction(s)</span>
+        </div>
+        <ul id="transactionList"></ul>
+    </section>
+</main>
 
-    <script src="script.js"></script>
+<!-- ===== SCRIPT ===== -->
+<script src="script.js"></script>
 </body>
 </html>
