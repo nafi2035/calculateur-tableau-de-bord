@@ -6,20 +6,16 @@ body.dark-mode {
 
 body.dark-mode .input-section,
 body.dark-mode .stat-card,
+body.dark-mode .category-totals,
 body.dark-mode .filters-section,
-body.dark-mode .chart-section,
+body.dark-mode .chart-card,
 body.dark-mode .list-section {
     background: #1e293b;
     box-shadow: 0 2px 8px rgba(0,0,0,0.3);
 }
 
-body.dark-mode .stat-card p {
-    color: #f1f5f9;
-}
-
-body.dark-mode .stat-card h3 {
-    color: #94a3b8;
-}
+body.dark-mode .stat-card p { color: #f1f5f9; }
+body.dark-mode .stat-card h3 { color: #94a3b8; }
 
 body.dark-mode .form-group label,
 body.dark-mode .filter-group label {
@@ -36,9 +32,7 @@ body.dark-mode .filter-group input {
 }
 
 body.dark-mode .form-group input:focus,
-body.dark-mode .form-group select:focus,
-body.dark-mode .filter-group select:focus,
-body.dark-mode .filter-group input:focus {
+body.dark-mode .form-group select:focus {
     border-color: #3b82f6;
     background: #1e293b;
 }
@@ -67,10 +61,18 @@ body.dark-mode .btn-action.edit:hover { background: #1e3a5f; }
 body.dark-mode .btn-action.delete:hover { background: #5f1e1e; }
 
 body.dark-mode .empty-message { color: #64748b; }
-
 body.dark-mode .list-header span { color: #94a3b8; }
+
+body.dark-mode .cat-total.vente { background: #065f46; color: #6ee7b7; }
+body.dark-mode .cat-total.achat { background: #7f1d1d; color: #fca5a5; }
+body.dark-mode .cat-total.frais { background: #713f12; color: #fcd34d; }
+body.dark-mode .cat-total.autre { background: #374151; color: #9ca3af; }
 
 body.dark-mode .filter-group select option {
     background: #1e293b;
     color: #e2e8f0;
+}
+
+body.dark-mode .transaction-date {
+    color: #64748b;
 }
