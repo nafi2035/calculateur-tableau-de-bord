@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculateur & Tableau de Bord</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Chart.js pour les graphiques -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <header>
+        <h1>📊 Tableau de Bord Financier</h1>
+        <p>Suivez vos métriques et visualisez vos données</p>
+    </header>
+
+    <main>
+        <!-- SECTION SAISIE -->
+        <section class="input-section">
+            <h2>Ajouter une transaction</h2>
+            <form id="transactionForm">
+                <div class="form-group">
+                    <label for="description">Description</label>
+                    <input type="text" id="description" placeholder="Ex: Vente de produit" required>
+                </div>
+                <div class="form-group">
+                    <label for="montant">Montant (€)</label>
+                    <input type="number" id="montant" placeholder="Ex: 150" required>
+                </div>
+                <div class="form-group">
+                    <label for="categorie">Catégorie</label>
+                    <select id="categorie">
+                        <option value="vente">Vente</option>
+                        <option value="achat">Achat</option>
+                        <option value="frais">Frais</option>
+                        <option value="autre">Autre</option>
+                    </select>
+                </div>
+                <button type="submit">Ajouter ➕</button>
+            </form>
+        </section>
+
+        <!-- SECTION STATISTIQUES -->
+        <section class="stats-section">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>Total</h3>
+                    <p id="total">0 €</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Ventes</h3>
+                    <p id="totalVentes">0 €</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Dépenses</h3>
+                    <p id="totalDepenses">0 €</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Transactions</h3>
+                    <p id="nbTransactions">0</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION GRAPHIQUE -->
+        <section class="chart-section">
+            <h2>📈 Répartition par catégorie</h2>
+            <canvas id="myChart" width="400" height="200"></canvas>
+        </section>
+
+        <!-- SECTION LISTE -->
+        <section class="list-section">
+            <h2>📋 Historique des transactions</h2>
+            <ul id="transactionList"></ul>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
